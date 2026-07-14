@@ -1,0 +1,175 @@
+:root {
+  --bg: #f7f4ef;
+  --paper: #fffdf8;
+  --text: #1f1f1b;
+  --muted: #6f6b64;
+  --line: #ded8cf;
+  --red: #c9161d;
+  --soft: #efe9df;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans TC", sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; }
+
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5vw;
+  background: rgba(247, 244, 239, .92);
+  border-bottom: 1px solid rgba(222, 216, 207, .7);
+  backdrop-filter: blur(12px);
+}
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--red);
+}
+nav { display: flex; gap: 24px; font-size: 14px; }
+nav a:hover { color: var(--red); }
+
+.hero {
+  min-height: 82vh;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-items: center;
+  gap: 48px;
+  padding: 72px 7vw;
+}
+.heroCopy { max-width: 720px; }
+.eyebrow, .sectionNo {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: 12px;
+  color: var(--red);
+  font-weight: 700;
+}
+h1 {
+  margin: 16px 0 24px;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1.04;
+  letter-spacing: -.06em;
+}
+.lead {
+  max-width: 660px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.75;
+  color: var(--muted);
+}
+.heroArt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.heroArt img {
+  width: min(620px, 100%);
+  mix-blend-mode: multiply;
+}
+.actions { display: flex; gap: 12px; margin-top: 32px; }
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.primary { color: white; background: var(--red); }
+.secondary { border: 1px solid var(--line); background: transparent; }
+
+.section {
+  padding: 110px 7vw;
+  border-top: 1px solid var(--line);
+}
+.section h2 {
+  max-width: 900px;
+  margin: 10px 0 26px;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 80px;
+  align-items: end;
+}
+.split > p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.cards, .courseGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 42px;
+}
+.cards article, .courseGrid article {
+  min-height: 280px;
+  padding: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.cards span, .courseGrid article > p:first-child {
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cards h3, .courseGrid h3 {
+  margin-top: 80px;
+  font-size: 26px;
+  line-height: 1.4;
+}
+.soft { background: var(--soft); }
+.courseGrid { grid-template-columns: repeat(2, 1fr); }
+.courseGrid article p { line-height: 1.8; color: var(--muted); }
+.courseGrid article a { display: inline-block; margin-top: 24px; font-weight: 700; color: var(--red); }
+.quote {
+  max-width: 960px;
+  margin-top: 50px;
+  font-size: clamp(30px, 4vw, 58px);
+  line-height: 1.45;
+}
+.join {
+  text-align: center;
+  background: var(--paper);
+}
+.join img { width: 180px; mix-blend-mode: multiply; }
+.join h2 { margin-left: auto; margin-right: auto; }
+.join p { color: var(--muted); font-size: 18px; margin-bottom: 30px; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 7vw;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  .hero { grid-template-columns: 1fr; padding-top: 52px; }
+  .heroArt { order: -1; }
+  .heroArt img { width: 340px; }
+  .split, .cards, .courseGrid { grid-template-columns: 1fr; }
+  .split { gap: 24px; }
+  .section { padding: 78px 6vw; }
+  .cards h3, .courseGrid h3 { margin-top: 40px; }
+  footer { flex-direction: column; gap: 10px; }
+}
